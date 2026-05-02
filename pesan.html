@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keranjang Belanja - McDonald's</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .bg-mcd-red { background-color: #DA291C !important; }
+        .text-mcd-yellow { color: #FFC72C !important; }
+        .btn-mcd-yellow { background-color: #FFC72C; color: #292929; font-weight: bold; border: none; }
+        .btn-mcd-yellow:hover { background-color: #f7ba00; }
+        .qty-btn {
+            width: 32px;
+            height: 32px;
+            padding: 0;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body class="bg-light">
+
+    <nav class="navbar navbar-light bg-white shadow-sm mb-4">
+        <div class="container text-center">
+            <a class="navbar-brand mx-auto" href="index.html">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/3/36/McDonald%27s_Golden_Arches.svg" height="40" alt="Logo">
+            </a>
+        </div>
+    </nav>
+
+    <div class="container mb-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8 mb-4">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-header bg-mcd-red text-white py-3">
+                        <h4 class="mb-0 fw-bold text-center">Keranjang Pesanan Anda</h4>
+                    </div>
+                    <div class="card-body">
+                        <ul class="list-group mb-3" id="cart-items">
+                            <li class="list-group-item d-flex justify-content-between align-items-center text-muted">
+                                Keranjang Anda masih kosong. Silakan pilih menu lain!
+                            </li>
+                        </ul>
+                        <div class="d-flex justify-content-between fw-bold fs-5 border-top pt-3">
+                            <span>Total Harga:</span>
+                            <span class="text-danger" id="total-price">Rp 0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-8">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-header bg-secondary text-white py-3">
+                        <h5 class="mb-0 fw-bold text-center">Data Pengiriman</h5>
+                    </div>
+                    <div class="card-body p-4">
+                        <form id="orderForm">
+                            <div class="mb-3">
+                                <label class="form-label fw-bold">Nama Lengkap</label>
+                                <input type="text" class="form-control" placeholder="Masukkan nama Anda" required>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label fw-bold">Alamat Pengiriman</label>
+                                <textarea class="form-control" rows="3" placeholder="Alamat lengkap rumah/kantor" required></textarea>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label fw-bold">Metode Pembayaran</label>
+                                <select class="form-select" required>
+                                    <option value="">Pilih Pembayaran...</option>
+                                    <option>Cash on Delivery (COD)</option>
+                                </select>
+                            </div>
+
+                            <div class="mb-4">
+                                <label class="form-label fw-bold">Catatan Tambahan</label>
+                                <input type="text" class="form-control" placeholder="Contoh: Tambah saus, dll">
+                            </div>
+
+                            <div class="d-grid gap-2">
+                                <button type="submit" class="btn btn-mcd-yellow btn-lg">Kirim Pesanan</button>
+                                
+                                <button type="button" class="btn btn-outline-danger" onclick="batalkanPesanan()">
+                                    Batalkan Semua Pesanan
+                                </button>
+                                
+                                <a href="index.html" class="btn btn-outline-secondary">Lanjut Belanja</a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="successModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content text-center p-4">
+                <div class="mb-3">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/3/36/McDonald%27s_Golden_Arches.svg" height="50">
+                </div>
+                <h3 class="fw-bold text-success">Pesanan Berhasil!</h3>
+                <p>Terima kasih sudah memesan. Makanan kamu akan segera diantar oleh kurir kami.</p>
+                <button type="button" class="btn btn-mcd-red text-white w-100" onclick="localStorage.clear(); window.location.href='index.html'">Kembali ke Menu Utama</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Mengambil data dari localStorage saat halaman dibuka
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+        function updateCartUI() {
+            const cartItems = document.getElementById('cart-items');
+            const totalPrice = document.getElementById('total-price');
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<li class="list-group-item d-flex justify-content-between align-items-center text-muted">Keranjang Anda masih kosong.</li>';
+                totalPrice.innerText = 'Rp 0';
+                return;
+            }
+
+            cartItems.innerHTML = '';
+            let total = 0;
+
+            cart.forEach((item, index) => {
+                // Pastikan item memiliki properti qty (kuantitas)
+                if (!item.qty) item.qty = 1;
+                
+                total += item.harga * item.qty;
+                cartItems.innerHTML += `
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="my-0 fw-bold">${item.nama}</h6>
+                        </div>
+                        <div class="d-flex align-items-center gap-2">
+                            <button class="btn btn-sm btn-outline-secondary qty-btn" onclick="kurangiItem(${index})">-</button>
+                            <span class="fw-bold px-2">${item.qty}</span>
+                            <button class="btn btn-sm btn-outline-secondary qty-btn" onclick="tambahItem(${index})">+</button>
+                            <span class="text-danger fw-bold ms-3">Rp ${(item.harga * item.qty).toLocaleString('id-ID')}</span>
+                            <button class="btn btn-sm btn-outline-danger ms-2" onclick="hapusItem(${index})">×</button>
+                        </div>
+                    </li>
+                `;
+            });
+            
+            totalPrice.innerText = 'Rp ' + total.toLocaleString('id-ID');
+            localStorage.setItem('cart', JSON.stringify(cart));
+        }
+
+        // Fungsi untuk menambah jumlah kuantitas
+        function tambahItem(index) {
+            cart[index].qty += 1;
+            updateCartUI();
+        }
+
+        // Fungsi untuk mengurangi jumlah kuantitas, jika kurang dari 1 akan dihapus
+        function kurangiItem(index) {
+            if (cart[index].qty > 1) {
+                cart[index].qty -= 1;
+            } else {
+                cart.splice(index, 1);
+            }
+            updateCartUI();
+        }
+
+        // Fungsi untuk menghapus menu spesifik di dalam keranjang
+        function hapusItem(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+        }
+
+        // Fungsi untuk membatalkan semua pesanan
+        function batalkanPesanan() {
+            localStorage.removeItem('cart');
+            cart = [];
+            updateCartUI();
+            alert("Pesanan berhasil dibatalkan.");
+        }
+
+        document.getElementById('orderForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            var myModal = new bootstrap.Modal(document.getElementById('successModal'));
+            myModal.show();
+        });
+
+        // Tampilkan item pertama kali
+        updateCartUI();
+    </script>
+</body>
+</html>

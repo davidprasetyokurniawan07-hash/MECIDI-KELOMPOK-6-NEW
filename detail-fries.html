@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail French Fries - McDonald's</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .bg-mcd-red { background-color: #DA291C !important; }
+        .text-mcd-yellow { color: #FFC72C !important; }
+        .btn-mcd-yellow { background-color: #FFC72C; color: #292929; font-weight: bold; border: none; }
+        .btn-mcd-yellow:hover { background-color: #f7ba00; }
+        .detail-image { max-height: 400px; object-fit: contain; }
+
+        /* Notifikasi toast */
+        .toast-notif {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #1a1a1a;
+            color: white;
+            padding: 14px 24px;
+            border-radius: 12px;
+            font-weight: bold;
+            z-index: 9999;
+            display: none;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+        }
+    </style>
+</head>
+<body class="bg-light">
+
+    <nav class="navbar navbar-light bg-white shadow-sm mb-5">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/3/36/McDonald%27s_Golden_Arches.svg" height="40" alt="Logo">
+                <span class="ms-2 fw-bold text-dark">Kembali ke Menu</span>
+            </a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="row bg-white p-4 rounded shadow-sm align-items-center">
+            <div class="col-md-6 text-center">
+                <img src="fries.png" class="img-fluid detail-image" alt="French Fries">
+            </div>
+            
+            <div class="col-md-6">
+                <h1 class="display-4 fw-bold">French Fries</h1>
+                <h2 class="text-danger fw-bold mb-4">Rp 20.000</h2>
+                <hr>
+                <p class="lead">
+                    Kentang goreng legendaris Mecidi yang sudah mendunia. Dibuat dari <strong>kentang pilihan berkualitas tinggi</strong> yang dipotong memanjang.
+                </p>
+                <p class="text-muted">
+                    Digoreng dengan suhu yang pas hingga menghasilkan tekstur yang 
+                    <strong>renyah di luar dan lembut di dalam</strong>, kemudian ditaburi dengan sedikit 
+                    garam untuk rasa gurih yang ikonik. Camilan sempurna untuk menemani hari Anda.
+                </p>
+                
+                <div class="mt-5 d-grid gap-2 d-md-flex">
+                    <button class="btn btn-mcd-yellow btn-lg px-5 shadow-sm" onclick="tambahKeKeranjang('French Fries', 20000)">
+                        + Tambah ke Keranjang
+                    </button>
+                    <a href="index.html" class="btn btn-outline-secondary btn-lg px-4">Kembali</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="text-center py-4 mt-5 text-muted">
+        <small>&copy; 2026 Mecidi Indonesia</small>
+    </footer>
+
+    <!-- Notifikasi toast -->
+    <div class="toast-notif" id="toastNotif">✅ French Fries ditambahkan ke keranjang!</div>
+
+    <script>
+        function tambahKeKeranjang(namaMenu, harga) {
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const index = cart.findIndex(item => item.nama === namaMenu);
+            if (index !== -1) {
+                cart[index].jumlah += 1;
+                cart[index].totalHarga = cart[index].jumlah * harga;
+            } else {
+                cart.push({ nama: namaMenu, harga: harga, jumlah: 1, totalHarga: harga });
+            }
+            localStorage.setItem('cart', JSON.stringify(cart));
+            tampilkanNotif();
+        }
+
+        function tampilkanNotif() {
+            const toast = document.getElementById('toastNotif');
+            toast.style.display = 'block';
+            setTimeout(() => { toast.style.display = 'none'; }, 2500);
+        }
+    </script>
+
+</body>
+</html>

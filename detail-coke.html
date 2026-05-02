@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail Coca-Cola - McDonald's</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .bg-mcd-red { background-color: #DA291C !important; }
+        .text-mcd-yellow { color: #FFC72C !important; }
+        .btn-mcd-yellow { background-color: #FFC72C; color: #292929; font-weight: bold; border: none; }
+        .btn-mcd-yellow:hover { background-color: #f7ba00; }
+        .detail-image { max-height: 400px; object-fit: contain; }
+    </style>
+</head>
+<body class="bg-light">
+
+    <nav class="navbar navbar-light bg-white shadow-sm mb-5">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/3/36/McDonald%27s_Golden_Arches.svg" height="40" alt="Logo">
+                <span class="ms-2 fw-bold text-dark">Kembali ke Menu</span>
+            </a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="row bg-white p-4 rounded shadow-sm align-items-center">
+            <div class="col-md-6 text-center">
+                <img src="coke.png" class="img-fluid detail-image" alt="Coca-Cola">
+            </div>
+            
+            <div class="col-md-6">
+                <h1 class="display-4 fw-bold">Coca-Cola</h1>
+                <h2 class="text-danger fw-bold mb-4">Rp 12.000</h2>
+                <hr>
+                <p class="lead">
+                    Teman setia untuk setiap menu Mecidi. Kesegaran yang tak tergantikan.
+                </p>
+                <p class="text-muted">
+                    Nikmati sensasi **minuman berkarbonasi** rasa kola yang ikonik. Disajikan dalam kondisi **dingin maksimal** dengan es batu kristal untuk memberikan rasa segar yang melegakan tenggorokan, terutama setelah menikmati hidangan burger atau ayam krispy kami.
+                </p>
+                
+                <div class="mt-5 d-grid gap-2 d-md-flex">
+                   <button class="btn btn-mcd-yellow btn-lg px-5 shadow-sm" onclick="tambahKeKeranjang('Coca-Cola', 12000)">
+        + Tambah ke Keranjang
+    </button>
+     <a href="index.html" class="btn btn-outline-secondary btn-lg px-4">Kembali</a>
+</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="text-center py-4 mt-5 text-muted">
+        <small>&copy; 2026 McDonald's Indonesia</small>
+    </footer>
+<script>
+    function tambahKeKeranjang(namaMenu, harga) {
+        // Ambil keranjang lama dari browser, atau buat baru jika kosong
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+        
+        // Masukkan menu baru
+        cart.push({ nama: namaMenu, harga: harga });
+        
+        // Simpan kembali ke browser
+        localStorage.setItem('cart', JSON.stringify(cart));
+        
+        alert(namaMenu + " berhasil ditambahkan ke keranjang!");
+    }
+</script>
+</body>
+</html>

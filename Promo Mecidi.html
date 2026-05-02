@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mecidi – Promo Spesial</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --red: #e31837;
+            --yellow: #FFC72C;
+            --dark: #1a1a1a;
+            --card-bg: #fff;
+            --text: #1a1a1a;
+            --black: #000;
+            --gray: #f5f5f5;
+            --white: #fff;
+            --green: #00A651;
+            --muted: #888;
+            --radius: 18px;
+            --shadow: 0 8px 32px rgba(0,0,0,0.3);
+        }
+
+        /* Kustomisasi warna ikonik McD */
+        .bg-mcd-red { background-color: #DA291C !important; }
+        .text-mcd-yellow { color: #FFC72C !important; }
+        .btn-mcd-yellow { 
+            background-color: #FFC72C; 
+            color: #292929; 
+            font-weight: bold; 
+            border: none; 
+            border-radius: 8px;
+            transition: transform 0.2s ease;
+        }
+        .btn-mcd-yellow:hover {
+            background-color: #f7ba00;
+            color: #292929;
+            transform: scale(1.07);
+        }
+        .hero-section {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #DA291C 70%, #bd2318 100%);
+            color: white;
+        }
+        .navbar-brand img {
+            height: 40px;
+        }
+        /* Menyamakan tinggi kartu menu */
+        .card {
+            transition: transform 0.3s;
+        }
+        .card:hover {
+            transform: translateY(-10px);
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #DA291C; /* Background utama diubah menjadi merah McD */
+        }
+        .card {
+            background-color: var(--yellow) !important;
+        }
+
+        .card-title {
+            color: white !important;
+            text-shadow: 
+                1px 1px 0 black,
+                -1px -1px 0 black,
+                1px -1px 0 black,
+                -1px 1px 0 black;
+        }
+
+        .card-text {
+            color: rgb(255, 255, 255) !important;
+            -webkit-text-stroke: 0.2px black;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body> 
+    <nav class="navbar navbar-expand-lg navbar-light bg-light shadow-sm sticky-top">
+    <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/3/36/McDonald%27s_Golden_Arches.svg" alt="Logo" width="40">
+            <span class="fw-bold fs-4" style="color: #ebce0c;">ecidi</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <a class="nav-link fw-bold" href="About us MCD.html">ABOUT US</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link fw-bold" href="index.html#menu-section">MENU</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link fw-bold" href="Promo Mecidi.html">PROMO</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link fw-bold" href="lokasi Mecidi.html">LOKASI</a>
+                </li>
+            </ul>
+            <a href="pesan.html" class="btn btn-outline-danger ms-lg-4 px-3 shadow-sm fw-bold">
+                🛒 Lihat Keranjang
+            </a>
+        </div>
+    </div>
+</nav>
+
+    <section class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h1 class="display-3 fw-bold mb-3" style="font-size: 3rem; white-space: nowrap; color: #fff;">Hemat Lebih Banyak<br><span class="text-mcd-yellow">Makan Makin Enak</span></h1>
+                    <p class="lead mb-4" style="color: #fff;">Dapatkan penawaran eksklusif setiap hari. Diskon besar untuk burger, paket keluarga, dan banyak lagi!</p>
+                    <div class="d-flex gap-3">
+                        <a href="#promo-section" class="btn btn-mcd-yellow btn-lg px-5 rounded-pill text-decoration-none">Lihat Menu</a>
+                    </div>
+                </div>
+                <div class="col-lg-6 text-center mt-5 mt-lg-0">
+                   <img src="bigmacmrh.png" class="card-img-top mx-auto p-2" style="height: 450px; object-fit: contain;" alt="Big Mac Hero">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="promo-section" class="py-5" style="background-color: #ffffff;">
+        <div class="container">
+            <h2 class="text-dark fw-bold mb-2">Promo Spesial Hari Ini</h2>
+            <p class="text-muted mb-5">Dapatkan penawaran eksklusif setiap hari. Diskon besar untuk burger, paket keluarga, dan banyak lagi!</p>
+
+            <div class="row g-4 justify-content-center">
+
+                <div class="col-sm-6 col-md-4">
+                    <div class="card h-100 border-0 shadow-sm text-center p-3">
+                        <img src="bigmac.png" class="card-img-top mx-auto p-2" style="height: 160px; object-fit: contain;" alt="Big Mac">
+                        <div class="card-body">
+                            <span class="badge mb-2" style="background-color: #DA291C;">PROMO</span>
+                            <h5 class="card-title fw-bold">Big Mac Promo</h5>
+                            <p class="card-text text-muted">Double beef, keju, dan saus rahasia.</p>
+                            <p class="mb-1"><s class="text-muted">Rp 45.000</s></p>
+                            <p class="fw-bold text-danger">Rp 35.000</p>
+                            <a href="detail promo-bigmac.html" class="btn btn-outline-danger w-100">Pilih</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-sm-6 col-md-4">
+                    <div class="card h-100 border-0 shadow-sm text-center p-3">
+                        <img src="fries.png" class="card-img-top mx-auto p-2" style="height: 160px; object-fit: contain;" alt="French Fries">
+                        <div class="card-body">
+                            <span class="badge mb-2" style="background-color: #DA291C;">PROMO</span>
+                            <h5 class="card-title fw-bold">French Fries Promo</h5>
+                            <p class="card-text text-muted">Kentang goreng renyah khas McD.</p>
+                            <p class="mb-1"><s class="text-muted">Rp 20.000</s></p>
+                            <p class="fw-bold text-danger">Rp 15.000</p>
+                            <a href="detail promo-fries.html" class="btn btn-outline-danger w-100">Pilih</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-sm-6 col-md-4">
+                    <div class="card h-100 border-0 shadow-sm text-center p-3">
+                        <img src="chicken.png" class="card-img-top mx-auto p-2" style="height: 160px; object-fit: contain;" alt="Ayam Krispy">
+                        <div class="card-body">
+                            <span class="badge mb-2" style="background-color: #DA291C;">PROMO</span>
+                            <h5 class="card-title fw-bold">Ayam Krispy Promo</h5>
+                            <p class="card-text text-muted">Ayam goreng dengan bumbu spesial.</p>
+                            <p class="mb-1"><s class="text-muted">Rp 25.000</s></p>
+                            <p class="fw-bold text-danger">Rp 18.000</p>
+                            <a href="detail promo-chicken.html" class="btn btn-outline-danger w-100">Pilih</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-sm-6 col-md-4">
+                    <div class="card h-100 border-0 shadow-sm text-center p-3">
+                        <img src="mcflurry.png" class="card-img-top mx-auto p-2" style="height: 160px; object-fit: contain;" alt="McFlurry">
+                        <div class="card-body">
+                            <span class="badge mb-2" style="background-color: #DA291C;">PROMO</span>
+                            <h5 class="card-title fw-bold">McFlurry Oreo Promo</h5>
+                            <p class="card-text text-muted">Es krim vanilla lembut dengan Oreo.</p>
+                            <p class="mb-1"><s class="text-muted">Rp 16.000</s></p>
+                            <p class="fw-bold text-danger">Rp 12.000</p>
+                            <a href="detail promo-mcflurry.html" class="btn btn-outline-danger w-100">Pilih</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-sm-6 col-md-4">
+                    <div class="card h-100 border-0 shadow-sm text-center p-3">
+                        <img src="coke.png" class="card-img-top mx-auto p-2" style="height: 160px; object-fit: contain;" alt="Coca-Cola">
+                        <div class="card-body">
+                            <span class="badge mb-2" style="background-color: #DA291C;">PROMO</span>
+                            <h5 class="card-title fw-bold">Coca-Cola Promo</h5>
+                            <p class="card-text text-muted">Minuman soda menyegarkan.</p>
+                            <p class="mb-1"><s class="text-muted">Rp 12.000</s></p>
+                            <p class="fw-bold text-danger">Rp 9.000</p>
+                            <a href="detail promo-coke.html" class="btn btn-outline-danger w-100">Pilih</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-dark text-white py-4">
+        <div class="container text-center">
+            <p class="mb-0">&copy; 2026 Mecidi Indonesia. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
